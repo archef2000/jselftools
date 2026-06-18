@@ -23,7 +23,7 @@ export default class CompileUnit {
     type_offset?: number;
     abbrev_table: AbbrevTable = {};
     cu_die_offset: number;
-    dwarf_formet: number;
+    dwarf_format: number;
     structs: DWARFStructs;
 
     constructor(dwarfinfo: DWARFInfo, offset: number) {
@@ -34,8 +34,8 @@ export default class CompileUnit {
         var offset = this.offset;
         this.unit_length = data.getUint32(offset, dwarfinfo.little_endian);
         offset += 4;
-        this.dwarf_formet = this.unit_length === 0xffffffff ? 64 : 32;
-        if (this.dwarf_formet === 64) {
+        this.dwarf_format = this.unit_length === 0xffffffff ? 64 : 32;
+        if (this.dwarf_format === 64) {
             this.unit_length = data.getBigUint64(offset, dwarfinfo.little_endian);
             offset += 8;
         }
@@ -72,7 +72,7 @@ export default class CompileUnit {
             offset += 4;
             this.address_size = data.getUint8(offset++);
         }
-        this.structs = new DWARFStructs(dwarfinfo.little_endian, this.dwarf_formet, this.address_size, this.version);
+        this.structs = new DWARFStructs(dwarfinfo.little_endian, this.dwarf_format, this.address_size, this.version);
         this.cu_die_offset = offset;
         this.abbrev_table = this._parse_abbrev_table(); // ca. 25ms/1000
         while (offset < this.cu_end_offset) { // 0-1ms/1000

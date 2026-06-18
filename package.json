@@ -28,7 +28,7 @@
   "homepage": "https://github.com/archef2000/jselftools#readme",
   "devDependencies": {
     "ts-node": "^10.9.2",
-    "tsup": "^8.4.0",
-    "typescript": "^5.8.2"
+    "tsup": "^8.5.1",
+    "typescript": "^5.9.3"
   }
 }
