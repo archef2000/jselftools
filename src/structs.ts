@@ -53,8 +53,8 @@ export default class DWARFStructs {
         }
     }
 
-    Dwarf_dw_form(data: DataView, offset: number, form: string | number): { value: number | BigInt | ArrayBuffer | string | boolean | undefined, nextOffset: number } {
-        var value: number | BigInt | ArrayBuffer | string | boolean | undefined = undefined;
+    Dwarf_dw_form(data: DataView, offset: number, form: string | number): { value: number | BigInt | ArrayBufferLike | string | boolean | undefined, nextOffset: number } {
+        var value: number | BigInt | ArrayBufferLike | string | boolean | undefined = undefined;
         var length: number;
         switch (form) {
             case "DW_FORM_addr": // target address
